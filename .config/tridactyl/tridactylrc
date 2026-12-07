@@ -7,8 +7,8 @@ set homepages ["https://noai.duckduckgo.com/"]
 
 autocmd TabEnter .* unfocus
 
-bind k scrollline -8
-bind j scrollline +8 
+bind k scrollline -7
+bind j scrollline +7 
 bind J tabnext
 bind K tabprev
 bind d tabclose
@@ -20,8 +20,9 @@ bind gy buffer youtube.com
 bind gn buffer app.notion.com
 bind gh home
 
-bind c tabopen chatgpt.com
-bind e tabopen youtube.com
+bind nc tabopen chatgpt.com
+bind ny tabopen youtube.com
+bind ng tabopen github.com
 
 alias ki tabclose --match
 

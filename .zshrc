@@ -20,6 +20,12 @@ setopt HIST_IGNORE_DUPS       # Don’t record an entry that was just recorded a
 setopt HIST_IGNORE_ALL_DUPS   # Delete old recorded entry if new entry is a duplicate
 setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks before recording entry
 
+# aliases
+alias ff="fastfetch"
+alias m="make"
+alias p="python"
+
+
 # Key binding just like vim
 bindkey -v
 # End of lines configured by zsh-newuser-install
@@ -68,16 +74,12 @@ autoload -Uz _zinit
 
 # Plugin: Suggestions while typing
 zinit light zsh-users/zsh-autosuggestions
-
 # Plugin: Syntax highlighting
 zinit light zsh-users/zsh-syntax-highlighting
-
 # Plugin: Extra completion support
 zinit light zsh-users/zsh-completions
-
 # Plugin: Suggest commands you should use more
 zinit light MichaelAquilina/zsh-you-should-use
-
 # Plugin: Add sudo to previous commands (OMZ)
 zinit snippet OMZ::plugins/sudo/sudo.plugin.zsh
 
@@ -90,18 +92,14 @@ zinit snippet OMZ::plugins/sudo/sudo.plugin.zsh
 
 # Plugin: Add fzf for command completion
 zinit light Aloxaf/fzf-tab
-
 # Plugin: Add vim key binding and vim behavior to Zsh
 zinit light jeffreytse/zsh-vi-mode
-
 # Plugin: Add git plugin (OMZ)
 # zinit snippet OMZP::git
 zinit snippet OMZL::git.zsh
 zinit snippet OMZ::plugins/git/git.plugin.zsh
-
 # Plugin: Command not found
 zinit snippet OMZP::command-not-found
-
 # Plugin: Add OMZ fuzzy search in history
 zinit load 'zsh-users/zsh-history-substring-search'
 zinit ice wait atload'_history_substring_search_config'
@@ -126,14 +124,9 @@ zinit light-mode for \
 # [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 
-# MY COMMAND
-# 1. TO ENABLE THE MENU WHEN CHOOSING
 autoload -Uz compinit
 compinit
 zstyle ':completion:*' menu select
-
-# 2. ALLOW direnv to manage environment variables
-# eval "$(direnv hook zsh)"
 
 
 # export NVM_DIR="$HOME/.nvm"

@@ -12,6 +12,7 @@ $directory$git_branch$git_status
 $character"""
 
 right_format = """\
+$direnv
 $conda"""
 
 [directory]
@@ -54,6 +55,9 @@ format = "[$symbol$environment](green) "
 truncation_length = 1
 ignore_base = false
 disabled = false
+
+[direnv]
+disabled = true 
 
 
 [palettes.catppuccin_mocha]
