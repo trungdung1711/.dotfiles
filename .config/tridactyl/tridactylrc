@@ -12,8 +12,11 @@ bind j scrollline +7
 bind J tabnext
 bind K tabprev
 bind d tabclose
+bind x tabclose
 bind D undo
 bind yy clipboard yank
+bindurl ^https://www\.youtube\.com/watch h video_with video.currentTime -= 5
+bindurl ^https://www\.youtube\.com/watch l video_with video.currentTime += 5
 
 bind gc buffer chatgpt.com
 bind gy buffer youtube.com
@@ -23,6 +26,13 @@ bind gh home
 bind nc tabopen chatgpt.com
 bind ny tabopen youtube.com
 bind ng tabopen github.com
+bind nf tabopen facebook.com
+bind nd tabopen chat.deepseek.com
+bind nm tabopen mail.google.com
+
+
+unbindurl ^https://duckduckgo.com j
+unbindurl ^https://duckduckgo.com k
 
 alias ki tabclose --match
 

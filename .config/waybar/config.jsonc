@@ -2,9 +2,9 @@
 	"layer" : "top",
 	"position": "top",
 	"width": 1920,
-	"height": 5,
-    "modules-left": ["tray"],
+	"height": 25,
     "modules-center": ["hyprland/workspaces"],
+    "modules-left": ["tray"],
     "modules-right": ["network", "bluetooth" , "pulseaudio",  "battery", "clock"],
 
 "bluetooth": {

@@ -22,8 +22,10 @@ setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks before recording entry
 
 # aliases
 alias ff="fastfetch"
+alias co="code"
 alias m="make"
 alias p="python"
+alias c="clear"
 
 
 # Key binding just like vim

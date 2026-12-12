@@ -8,15 +8,17 @@ palette = "catppuccin_mocha"
 add_newline = true
 
 format = """\
-$directory$git_branch$git_status
+$git_branch$git_status
+$directory
 $character"""
 
 right_format = """\
 $direnv
-$conda"""
+$conda
+$python"""
 
 [directory]
-truncation_length = 3
+truncation_length = 1
 truncate_to_repo = true 
 style = "bold lavender"
 
@@ -26,7 +28,7 @@ error_symbol = "[(red)✘](peach)"
 vimcmd_symbol = "[(sapphire)](subtext1)"
 
 [git_branch]
-format = " [$branch]($style)"
+format = "[$branch]($style)"
 style = "bold mauve"
 
 [git_status]
@@ -50,7 +52,7 @@ symbol = " "
 disabled = false
 
 [conda]
-symbol = ' '
+symbol = ''
 format = "[$symbol$environment](green) "
 truncation_length = 1
 ignore_base = false
@@ -58,6 +60,14 @@ disabled = false
 
 [direnv]
 disabled = true 
+
+[python]
+symbol = ''
+style= 'yellow bold'
+pyenv_prefix= ''
+# pyenv_version_name = true
+format= '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+version_format= ''
 
 
 [palettes.catppuccin_mocha]

@@ -1,7 +1,3 @@
-/* Catppuccin Mocha — waybar style
- * Clean, minimal, consistent module pills
- */
-
 @define-color base      #1e1e2e; 
 @define-color mantle    #181825; 
 @define-color crust     #11111b;
@@ -27,7 +23,7 @@
 * {
     all: unset;
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 10px;
+    font-size: 13px;
 }
 
 window#waybar {
@@ -36,6 +32,7 @@ window#waybar {
     border-width: 0px;
     border-color: alpha(#cba6f7, 0.8);
     border-style: solid;
+    padding: 10px 10px 10px 10px;
     /* min-height: 5px; */
 }
 
@@ -59,7 +56,7 @@ menu {
 
 menu menuitem {
     /* padding: 6px 10px; */
-    border-radius: 6px;
+    border-radius: 0px;
     color: @subtext1;
 }
 
@@ -68,7 +65,6 @@ menu menuitem:hover {
     color: @subtext0;
 }
 
-/* ---------- shared module pill ---------- */
 
 #workspaces,
 #pulseaudio,
@@ -79,16 +75,15 @@ menu menuitem:hover {
     color: @text;
     /* padding: 4px 12px; */
     /* margin: 4px 3px; */
-    border-radius: 10px;
+    /* border-radius: 10px; */
 }
 
-/* ---------- workspaces ---------- */
 #workspaces {
     padding: 0px 0px;
 }
 
 #workspaces button {
-    padding: 1px 6px;
+    padding: 0px 10px 0px 10px;
     /* margin: 3px; */
     border-radius: 100%;
     color: @subtext1;
@@ -110,14 +105,12 @@ menu menuitem:hover {
     background-color: @blue; 
     color: @crust ;
 }
-/* ---------- clock ---------- */
 
 #clock {
     color: @text;
     /* padding: 0px 5px 0px 0px; */
 }
 
-/* ---------- pulseaudio ---------- */
 
 #pulseaudio {
     color: @text;
@@ -129,7 +122,6 @@ menu menuitem:hover {
     color: @overlay0;
 }
 
-/* ---------- battery ---------- */
 
 #battery {
     color: @text;
@@ -149,7 +141,6 @@ menu menuitem:hover {
     color: @red;
 }
 
-/* ---------- network ---------- */
 
 #network {
     color: @text;
@@ -159,7 +150,6 @@ menu menuitem:hover {
     color: @red;
 }
 
-/* ---------- cpu / memory ---------- */
 
 #cpu {
     color: @mauve;
@@ -169,7 +159,6 @@ menu menuitem:hover {
     color: @lavender;
 }
 
-/* ---------- tray ---------- */
 #tray {
     color: @text;
     background-color: @base;
