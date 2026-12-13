@@ -1,17 +1,9 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-# fi
-
-# Lines configured by zsh-newuser-install
 # zun's history configuration
 HISTFILE=~/.histfile
-HISTSIZE=10000
-SAVEHIST=10000
+HISTSIZE=20000
+SAVEHIST=20000
 
-# History options
+# history
 setopt APPEND_HISTORY         # Append to the history file (don't overwrite it)
 setopt INC_APPEND_HISTORY     # Add commands as they are typed, not at shell exit
 setopt SHARE_HISTORY          # Share history across all sessions
@@ -23,13 +15,18 @@ setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks before recording entry
 # aliases
 alias ff="fastfetch"
 alias co="code"
-alias m="make"
-alias p="python"
-alias c="clear"
+alias ma="make"
+alias py="python"
+alias cl="clear"
+
+alias tmh="tmux new-session -s home"
+alias tmc="tmux new-session -s company"
 
 
 # Key binding just like vim
 bindkey -v
+
+
 # End of lines configured by zsh-newuser-install
 # The following lines were added by compinstall
 zstyle :compinstall filename '/home/zun/.zshrc'
@@ -38,13 +35,12 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 
-# XDG environment variables
-# export XDG_CONFIG_HOME="$HOME/.config"
-# export XDG_CACHE_HOME="$HOME/.cache"
-# export XDG_DATA_HOME="$HOME/.local/share"
-# export XDG_STATE_HOME="$HOME/.local/state"
+# env var
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
 
-# ENVIROMENT VARIABLES
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/scripts:$PATH"
 
@@ -56,6 +52,11 @@ export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 
 export JAVA_HOME=/usr/lib/jvm/default
 export PATH="$JAVA_HOME/bin:$PATH"
+export PATH="$HOME/mybin:$PATH"
+
+export EDITOR="nvim"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
@@ -95,7 +96,7 @@ zinit snippet OMZ::plugins/sudo/sudo.plugin.zsh
 # Plugin: Add fzf for command completion
 zinit light Aloxaf/fzf-tab
 # Plugin: Add vim key binding and vim behavior to Zsh
-zinit light jeffreytse/zsh-vi-mode
+# zinit light jeffreytse/zsh-vi-mode
 # Plugin: Add git plugin (OMZ)
 # zinit snippet OMZP::git
 zinit snippet OMZL::git.zsh
@@ -136,7 +137,6 @@ zstyle ':completion:*' menu select
 # [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Add my own binary directory to $PATH
-export PATH="$HOME/mybin:$PATH"
 
 
 # Central local repository 
@@ -165,19 +165,43 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
-# ENV VAR
-export EDITOR="nvim"
+
+# start from here
+#
+# Enable vi keybindings
+bindkey -v
+
+# Switch cursor shape based on zsh vi mode
+function zle-keymap-select {
+  if [[ ${KEYMAP} == vicmd ]] || [[ $1 = 'block' ]]; then
+    echo -ne '\e[2 q' # Normal mode: block cursor
+  elif [[ ${KEYMAP} == main ]] || [[ ${KEYMAP} == viins ]] || [[ $1 = 'beam' ]]; then
+    echo -ne '\e[6 q' # Insert mode: beam cursor
+  fi
+}
+zle -N zle-keymap-select
+
+# Ensure the cursor is a beam when the line editor starts
+zle-line-init() {
+  zle -K viins
+  echo -ne "\e[6 q"
+}
+zle -N zle-line-init
+
+# Reset to block cursor before running a command
+preexec() {
+  echo -ne '\e[2 q'
+}
+
 
 # zocide
 eval "$(zoxide init zsh --cmd cd)"
 # starship
 eval "$(starship init zsh)"
+# direnv
+eval "$(direnv hook zsh)"
 
 # bun completions
 [ -s "/home/zun/.bun/_bun" ] && source "/home/zun/.bun/_bun"
 
 # bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-eval "$(direnv hook zsh)"

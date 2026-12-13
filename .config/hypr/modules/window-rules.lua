@@ -72,3 +72,11 @@ hl.window_rule({
     },
     workspace = "3",
 })
+
+hl.window_rule({
+    name = "code",
+    match = {
+        class = "^(dev.zed.Zed)$",
+    },
+    workspace = "3",
+})

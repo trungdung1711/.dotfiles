@@ -17,3 +17,6 @@ desktop.ini
 
 # backup files
 hyprland.lua.bak.*
+
+# tmux plugins
+.config/tmux/plugins
