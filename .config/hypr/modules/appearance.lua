@@ -10,7 +10,7 @@ hl.config({
         gaps_in  = 0,
         gaps_out = 0,
 
-        border_size = 2,
+        border_size = 3,
 
         col = {
             active_border   = { colors = {"rgba(cba6f7ee)", "rgba(f5c2e7ee)"}, angle = 45 },
@@ -27,7 +27,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 5,
+        rounding       = 12,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -57,11 +57,11 @@ hl.config({
 -- Configuration for scrolling
 hl.config({
     scrolling = {
-        fullscreen_on_one_column = true, 
-        column_width = 0.8,              
-        focus_fit_method = 1,            
-        follow_focus = 0,                
-        follow_min_visible = 0.4,        
+        fullscreen_on_one_column = true,
+        column_width = 0.8,
+        focus_fit_method = 1,
+        follow_focus = 0,
+        follow_min_visible = 0.4,
         explicit_column_widths = "0.3, 0.5, 0.8, 1.0",
         wrap_focus = true,
         wrap_swapcol = true,

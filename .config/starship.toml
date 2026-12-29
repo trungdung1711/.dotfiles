@@ -23,15 +23,18 @@ truncate_to_repo = true
 style = "bold lavender"
 
 [character]
-success_symbol = "[(green)❯](peach)"
-error_symbol = "[(red)✘](peach)"
-vimcmd_symbol = "[(sapphire)](subtext1)"
+success_symbol = "[❯](green)"
+error_symbol = "[✘](peach)"
+vimcmd_symbol = "[❮](subtext1)"
 
 [git_branch]
 format = "[$branch]($style)"
 style = "bold mauve"
+# truncation_length=10
+ignore_branches = ['master', 'main']
 
 [git_status]
+disabled = true
 format = '([$all_status$ahead_behind]($style))'
 style = "bold maroon"
 conflicted = "="
@@ -49,7 +52,7 @@ disabled = true
 
 [fill]
 symbol = " "
-disabled = false
+disabled = true
 
 [conda]
 symbol = ''

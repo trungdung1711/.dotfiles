@@ -1,0 +1,139 @@
+configuration {
+    font: "JetBrainsMono Nerd Font Mono 12";
+
+    show-icons: false;
+    disable-history: true;
+}
+
+/*****----- Catppuccin Mocha -----*****/
+* {
+    bg:          #1e1e2e;
+    bg-alt:      #181825;
+    bg-surface:  #313244;
+    fg:          #cdd6f4;
+    fg-muted:    #a6adc8;
+    overlay:     #6c7086;
+    border:      #45475a;
+    accent:      #cba6f7;
+    red:         #f38ba8;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+/*****----- Window -----*****/
+window {
+    width: 360px;
+    location: center;
+    anchor: center;
+
+    border: 2px;
+    border-color: @border;
+    border-radius: 16px;
+
+    background-color: @bg;
+    transparency: "real";
+
+    padding: 0px;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    padding: 20px;
+    spacing: 14px;
+
+    background-color: transparent;
+
+    children: [
+        "inputbar",
+        "message",
+        "listview"
+    ];
+}
+
+/*****----- Header -----*****/
+inputbar {
+    padding: 8px 10px;
+    background-color: transparent;
+
+    children: [
+        "prompt"
+    ];
+}
+
+prompt {
+    text-color: @accent;
+    background-color: transparent;
+
+    font: "JetBrainsMono Nerd Font Mono Bold 14";
+}
+
+/*****----- Message -----*****/
+message {
+    padding: 0px;
+    background-color: transparent;
+}
+
+textbox {
+    padding: 4px 10px;
+
+    background-color: transparent;
+    text-color: @fg-muted;
+
+    horizontal-align: 0.5;
+}
+
+/*****----- List -----*****/
+listview {
+    columns: 1;
+    lines: 5;
+
+    spacing: 8px;
+
+    scrollbar: false;
+    dynamic: false;
+    cycle: false;
+    fixed-height: true;
+
+    background-color: transparent;
+}
+
+/*****----- Elements -----*****/
+element {
+    padding: 13px 16px;
+    spacing: 12px;
+
+    border: 1px;
+    border-color: transparent;
+    border-radius: 10px;
+
+    background-color: @bg-alt;
+    text-color: @fg;
+}
+
+element normal.normal {
+    background-color: @bg-alt;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @bg-surface;
+    border-color: @accent;
+    text-color: @accent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+
+    highlight: inherit;
+    vertical-align: 0.5;
+}
+
+/*****----- Error -----*****/
+error-message {
+    padding: 12px;
+
+    background-color: @bg;
+    text-color: @red;
+}

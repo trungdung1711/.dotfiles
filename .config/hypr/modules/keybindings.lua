@@ -9,6 +9,7 @@ local terminal    = programs.terminal
 local fileManager = programs.fileManager
 local menu        = programs.menu
 local calc        = programs.calc
+local emoji       = programs.emoji
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
@@ -16,6 +17,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("~/.config/rofi/powermenu/powermenu.sh"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -66,10 +68,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Custom keybindings
 hl.bind(mainMod .. " + X",
     hl.dsp.exec_cmd(calc))
--- hl.bind(mainMod .. " + period",
-    -- hl.dsp.exec_cmd("~/.config/rofi/launchers/type-4/emoji.sh"))
+hl.bind(mainMod .. " + period",
+    hl.dsp.exec_cmd(emoji))
 hl.bind(mainMod .. " + SHIFT + L",
-    hl.dsp.exec_cmd("systemctl suspend"))
+    hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + O",
     hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract -l eng - - | wl-copy'))
 -- hl.bind(mainMod .. " + SHIFT + C",
@@ -192,8 +194,8 @@ hl.bind(mainMod .. " + SHIFT + F", function()
     end
 end)
 
-hl.bind(mainMod .. " + W",
-  hl.dsp.exec_cmd('kitty -e hyprmon'))
+-- hl.bind(mainMod .. " + W",
+--   hl.dsp.exec_cmd('kitty -e hyprmon'))
 
 hl.bind(mainMod .. " + Z",
   hl.dsp.exec_cmd('kitty -e bluetui'))
@@ -235,8 +237,8 @@ hl.bind(mainMod .. " + CTRL + H", hl.dsp.layout("swapcol r"))
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.layout("swapcol l"))
 -- hl.bind(mainMod .. " + CTRL + J", hl.dsp.layout("consume_or_expel next"))
 -- hl.bind(mainMod .. " + CTRL + K", hl.dsp.layout("consume_or_expel prev"))
-hl.bind(mainMod .. " + COMMA", hl.dsp.layout("move -col"))
-hl.bind(mainMod .. " + PERIOD", hl.dsp.layout("move +col"))
+-- hl.bind(mainMod .. " + COMMA", hl.dsp.layout("move -col"))
+-- hl.bind(mainMod .. " + PERIOD", hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + EQUAL", hl.dsp.layout("colresize +conf"))
 hl.bind(mainMod .. " + MINUS", hl.dsp.layout("colresize -conf"))
 

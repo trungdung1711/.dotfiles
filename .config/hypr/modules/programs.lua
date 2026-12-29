@@ -6,10 +6,11 @@
 local programs = {
     terminal    = "kitty",
     fileManager = "kitty -e yazi",
-    menu        = "rofi -show run -theme ~/.config/rofi/config.rasi",
+    menu        = "rofi -show run",
     browser     = "firefox",
     editor      = "nvim",
-    calc        = "rofi -show calc -theme ~/.config/rofi/config_calc.rasi"
+    calc        = "rofi -show calc",
+    emoji       = "rofimoji --selector rofi"
 }
 
 return programs
