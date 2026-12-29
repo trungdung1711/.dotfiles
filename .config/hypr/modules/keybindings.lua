@@ -106,22 +106,22 @@ hl.bind(mainMod .. " + SHIFT + B", function()
     end
 end)
 
--- toggle hyprsunset
-local hyprsunset_toggle = false 
+-- toggle sunsetr
+local sunset_toggle = false 
 hl.bind(mainMod .. " + SHIFT + Y", function()
-    if hyprsunset_toggle then
-        hl.dispatch(hl.dsp.exec_cmd('killall hyprsunset'))
-        hyprsunset_toggle = false
+    if sunset_toggle then
+        hl.dispatch(hl.dsp.exec_cmd('killall sunsetr'))
+        sunset_toggle = false
         hl.notification.create({
-            text = "hyprsunset disabled",
+            text = "sunsetr disabled",
             timeout = 2000,
             icon = "info"
         })
     else
-        hl.dispatch(hl.dsp.exec_cmd('hyprsunset'))
-        hyprsunset_toggle = true
+        hl.dispatch(hl.dsp.exec_cmd('sunsetr'))
+        sunset_toggle = true
         hl.notification.create({
-            text = "hyprsunset enabled",
+            text = "sunsetr enabled",
             timeout = 2000,
             icon = "ok"
         })
